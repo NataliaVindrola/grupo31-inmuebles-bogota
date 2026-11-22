@@ -28,3 +28,9 @@ body { font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f8; margin: 
 .ranking td:first-child { font-weight: 700; color: #1e3a5f; width: 28px; text-align: center; }
 .ranking tr:nth-child(2) td { background: #eef6ee; }
 .controles .rc-slider { margin: 8px 12px 22px; }
+
+/* Estado de la API en el encabezado */
+.app > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.estado { font-size: 12px; font-weight: 400; padding: 3px 10px; border-radius: 12px; }
+.estado-ok { background: #dff3e4; color: #15803d; }
+.estado-caida { background: #fde2e2; color: #b91c1c; }
