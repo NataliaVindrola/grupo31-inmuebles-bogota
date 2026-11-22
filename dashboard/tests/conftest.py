@@ -6,6 +6,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from dash import Dash  # noqa: E402
+
+# dash.register_page exige una app creada antes de importar las pantallas; sin carpeta de páginas para que no las cargue sola.
+Dash(__name__, use_pages=True, pages_folder="")
+
 
 class FalsaRespuesta:
     def __init__(self, status_code, cuerpo):
@@ -42,3 +47,11 @@ def falsa_api(monkeypatch):
     monkeypatch.setattr(requests, "post", lambda url, **kw: api._atender("POST", url, **kw))
     monkeypatch.setenv("API_URL", "http://api.test/api/v1")
     return api
+
+
+def como_texto(componente) -> str:
+    """Serializa un componente de Dash (o una lista) a texto, para buscar contenido y clases en las pruebas."""
+    import json
+
+    from plotly.utils import PlotlyJSONEncoder
+    return json.dumps(componente, cls=PlotlyJSONEncoder, ensure_ascii=False)
