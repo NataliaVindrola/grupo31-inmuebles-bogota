@@ -6,13 +6,9 @@ import plotly.graph_objects as go
 from dash import Input, Output, callback, dcc, html
 
 import cliente_api
+from formato import miles, pct
 
 dash.register_page(__name__, path="/", name="1. Segmentos")
-
-
-def pct(v: float, signo: bool = False) -> str:
-    """0.1774 -> '17,7 %' (con signo: '+17,7 %'), con coma decimal."""
-    return f"{v:+.1%}".replace(".", ",").replace("%", " %") if signo else f"{v:.1%}".replace(".", ",").replace("%", " %")
 
 
 def filas_ranking(segmentos: list[dict]) -> list[dict]:
@@ -22,7 +18,7 @@ def filas_ranking(segmentos: list[dict]) -> list[dict]:
         "segmento": f"{s['zona']} · Q{s['q']} ({s['rango_min_musd']:.0f}–{s['rango_max_musd']:.0f} M$)",
         "retorno": pct(s["retorno_real_anual"], signo=True),
         "intervalo": f"{pct(s['ic_inf'])} a {pct(s['ic_sup'])}",
-        "n": f"{s['n']:,}".replace(",", "."),
+        "n": miles(s["n"]),
         "reventa_3a": pct(s["prob_reventa_3a_zona"]),
     } for s in segmentos]
 
@@ -95,7 +91,7 @@ def layout(**_):
         html.Div([
             kpi("Mayor valorización (n ≥ 100)", f"{mejor['zona']} Q{int(mejor['q'])}: {pct(mejor['mediana_real'], signo=True)}"),
             kpi("Menor valorización (n ≥ 100)", f"{peor['zona']} Q{int(peor['q'])}: {pct(peor['mediana_real'], signo=True)}"),
-            kpi("Pares de ventas repetidas", f"{int(df['n'].sum()):,}".replace(",", ".")),
+            kpi("Pares de ventas repetidas", miles(df["n"].sum())),
         ], className="kpis"),
         html.P("* Menos de 100 pares: no concluyente. La valorización cubre solo 2022 y 2023, porque el valor existe en el registro desde 2021. "
                "Referencia histórica, no un avalúo ni una recomendación de compra.", className="nota"),
