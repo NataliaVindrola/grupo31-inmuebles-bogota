@@ -1,0 +1,14 @@
+.git
+.venv
+.superpowers
+**/__pycache__
+**/.pytest_cache
+# datos y trabajo exploratorio: no van a las imágenes
+/data
+/notebooks
+/experimentos
+/reports
+/docs
+/mockup
+mlruns
+dashboard/tests

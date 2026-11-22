@@ -1,0 +1,27 @@
+# API + tablero. Uso: docker compose up -d --build   (tablero en :8050, API en :8001 con /docs)
+services:
+  api:
+    build: .
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  tablero:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    environment:
+      # Dentro de la red de compose la API se llama "api"; la IP pública de la instancia no interviene.
+      API_URL: http://api:8001/api/v1
+    ports:
+      - "8050:8050"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
